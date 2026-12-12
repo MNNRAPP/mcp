@@ -22,7 +22,7 @@ export const navigate: ToolFactory = (snapshot) => ({
     const { url } = NavigateTool.shape.arguments.parse(params);
     await context.sendSocketMessage("browser_navigate", { url });
     if (snapshot) {
-      return captureAriaSnapshot(context);
+      return captureAriaSnapshot(context, `Navigated to ${url}`);
     }
     return {
       content: [
