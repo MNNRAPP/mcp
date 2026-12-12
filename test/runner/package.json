@@ -1,0 +1,12 @@
+{
+  "name": "browser-bridge-auth-test-deps",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "ws": "8.23.2",
+    "zod": "3.25.76",
+    "zod-to-json-schema": "3.25.1",
+    "esbuild": "0.25.12"
+  }
+}
