@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "baseUrl": "..",
+    "paths": {
+      "@/*": ["src/*"],
+      "@repo/config/mcp.config": ["test/shims/mcp.config.ts"],
+      "@repo/config/app.config": ["test/shims/app.config.ts"],
+      "@repo/utils": ["test/shims/utils.ts"],
+      "@repo/types/mcp/tool": ["test/shims/mcp-tool.ts"],
+      "@repo/messaging/types": ["test/shims/messaging-types.ts"],
+      "@repo/types/messages/ws": ["test/shims/ws-types.ts"],
+      "@r2r/messaging/ws/sender": ["test/shims/sender.ts"]
+    }
+  }
+}
