@@ -9,7 +9,7 @@ import {
 import { Context } from "@/context";
 import type { Resource } from "@/resources/resource";
 import type { Tool } from "@/tools/tool";
-import { createWebSocketServer } from "@/ws";
+import { createWebSocketServer, generateBridgeToken } from "@/ws";
 
 type Options = {
   name: string;
@@ -18,7 +18,11 @@ type Options = {
   resources: Resource[];
 };
 
-export async function createServerWithTools(options: Options): Promise<Server> {
+export type BrowserMcpServer = Server & { browserBridgeToken: string };
+
+export async function createServerWithTools(
+  options: Options,
+): Promise<BrowserMcpServer> {
   const { name, version, tools, resources } = options;
   const context = new Context();
   const server = new Server(
@@ -29,9 +33,17 @@ export async function createServerWithTools(options: Options): Promise<Server> {
         resources: {},
       },
     },
-  );
+  ) as BrowserMcpServer;
 
-  const wss = await createWebSocketServer();
+  const browserBridgeToken = generateBridgeToken();
+  server.browserBridgeToken = browserBridgeToken;
+
+  // Only clients that passed the token and Origin check in verifyClient reach
+  // this handler, so an unauthenticated upgrade never replaces the current peer.
+  const wss = await createWebSocketServer(browserBridgeToken);
+  console.error(
+    `Browser MCP bridge token (enter it in the Browser MCP extension): ${browserBridgeToken}`,
+  );
   wss.on("connection", (websocket) => {
     // Close any existing connections
     if (context.hasWs()) {
