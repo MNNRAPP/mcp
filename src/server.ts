@@ -33,9 +33,17 @@ export async function createServerWithTools(options: Options): Promise<Server> {
 
   const wss = await createWebSocketServer();
   wss.on("connection", (websocket) => {
-    // Close any existing connections
+    websocket.on("error", () => websocket.terminate());
+    // Only one extension socket is kept. The previous one is terminated rather
+    // than closed so a peer that ignores the closing handshake cannot hold its
+    // file descriptor open.
     if (context.hasWs()) {
-      context.ws.close();
+      context.ws.terminate();
+    }
+    for (const client of wss.clients) {
+      if (client !== websocket) {
+        client.terminate();
+      }
     }
     context.ws = websocket;
   });
