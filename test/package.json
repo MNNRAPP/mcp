@@ -1,0 +1,9 @@
+{
+  "name": "browsermcp-bridge-security-tests",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.8.0",
+    "ws": "8.18.1"
+  }
+}
