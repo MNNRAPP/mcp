@@ -9,6 +9,7 @@ import {
 import { Context } from "@/context";
 import type { Resource } from "@/resources/resource";
 import type { Tool } from "@/tools/tool";
+import { debugLog } from "@/utils/log";
 import { createWebSocketServer } from "@/ws";
 
 type Options = {
@@ -33,6 +34,12 @@ export async function createServerWithTools(options: Options): Promise<Server> {
 
   const wss = await createWebSocketServer();
   wss.on("connection", (websocket) => {
+    // Without an error listener, a single malformed frame from any client
+    // becomes an uncaught exception that exits the process.
+    websocket.on("error", (error) => {
+      debugLog("WebSocket client error:", error);
+      websocket.terminate();
+    });
     // Close any existing connections
     if (context.hasWs()) {
       context.ws.close();
